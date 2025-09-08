@@ -1,0 +1,15 @@
+{% extends 'tasks/base.html' %}
+{% block content %}
+<h2>Детали задачи</h2>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">{{ task.title }}</h5>
+        <h6 class="card-subtitle mb-2 text-muted">Создана: {{ task.created_at|date:'d.m.Y H:i' }}</h6>
+        <p class="card-text">{{ task.description|linebreaks }}</p>
+        <p>Статус: {% if task.is_done %}✔ Выполнено{% else %}— Не выполнено{% endif %}</p>
+        <a href="{% url 'task-update' task.pk %}" class="btn btn-primary">Редактировать</a>
+        <a href="{% url 'task-delete' task.pk %}" class="btn btn-danger">Удалить</a>
+        <a href="{% url 'task-list' %}" class="btn btn-secondary">Назад к списку</a>
+    </div>
+</div>
+{% endblock %}
